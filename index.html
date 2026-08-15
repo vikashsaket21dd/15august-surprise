@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 August - Azadi Ka Mahaparv</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="https://cloudflare.com"></script>
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --navy: #000080;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 10px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #090d16, #111827, #022c22, #2e0854);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 35px 22px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+        }
+
+        .header-title {
+            font-family: 'Yatra One', cursive;
+            font-size: 32px;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, #FF9933, #FFF, #138808);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
+        }
+
+        .sub-header {
+            font-size: 12px;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* Fixed Profile Area with Click Area Wrapper */
+        .profile-click-zone {
+            position: relative;
+            width: 180px;
+            margin: 0 auto 5px;
+            cursor: pointer;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rotating-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px dashed transparent;
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            animation: rotateRing 10s linear infinite;
+        }
+
+        @keyframes rotateRing {
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0f172a;
+            z-index: 2;
+            background: linear-gradient(to bottom, var(--saffron), var(--white), var(--green));
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            z-index: 3;
+        }
+
+        .upload-instruction {
+            font-size: 11px;
+            color: var(--saffron);
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: blinkText 1.5s infinite;
+        }
+
+        @keyframes blinkText {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .tribute-box {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px 18px;
+            border-radius: 20px;
+            margin-top: 15px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .poem-line {
+            color: #cbd5e1;
+            font-style: italic;
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 20px 0;
+            display: block;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .poem-line::before {
+            content: "❝";
+            color: var(--saffron);
+            font-size: 24px;
+            display: block;
+            margin-bottom: -10px;
+        }
+
+        .leader-quote-box {
+            background: linear-gradient(90deg, rgba(255,153,51,0.08), rgba(19,136,8,0.08));
+            border-left: 4px solid var(--saffron);
+            border-right: 4px solid var(--green);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .leader-quote {
+            color: #fef08a;
+            font-weight: 600;
+            font-size: 15.5px;
+            display: block;
+            line-height: 1.5;
+        }
+
+        .leader-name {
+            color: #a1a1aa;
+            font-size: 12px;
+            display: block;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        .footer-credit {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, var(--saffron), var(--white), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .action-area {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+
+        .btn-share {
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div id="capture-target" class="card">
+            <div class="header-title">स्वतंत्रता संग्राम श्रद्धांजलि</div>
+            <div class="sub-header">शहीदों की चिताओं पर लगेंगे हर बरस मेले</div>
+            
+            <!-- Click Area Wrap to ensure click triggers file upload flawlessly -->
+            <div class="profile-click-zone" onclick="triggerUpload()">
+                <div class="profile-wrapper">
+                    <div class="rotating-ring" id="ring-element"></div>
+                    <img src="photo1.jpeg" id="profile-display" class="profile-pic" alt="Profile Picture" onerror="this.style.background='linear-gradient(to bottom, #FF9933, #FFF, #138808)'">
+                    <button class="upload-btn" id="upload-icon" type="button">+</button>
+                </div>
+                <div class="upload-instruction" id="upload-text">▲ अपनी फोटो लगाने के लिए यहाँ क्लिक करें ▲</div>
+            </div>
+
+            <!-- Hidden input file element -->
+            <input type="file" id="file-input" accept="image/*" onchange="previewImage(event)">
+
+            <div class="tribute-box">
+                <span class="poem-line">"जो मुस्कुराते हुए फाँसी के फंदे पर झूल गए, हम अपनी ऐश-ओ-आराम में उनकी कुर्बानियां भूल गए। इस दिन की कीमत उनसे पूछो जिन्होंने अपना सुहाग और बेटों को खोया है, आज़ादी की हर एक सुबह के पीछे कोई परिवार पूरी रात रोया है।"</span>
+                
+                <div class="leader-quote-box">
+                    <span class="leader-quote">"तुम मुझे खून दो, मैं तुम्हें आजादी दूंगा!"</span>
+                    <span class="leader-name">– नेताजी सुभाष चंद्र बोस</span>
+                </div>
+                
+                <div class="leader-quote-box">
+                    <span class="leader-quote">"इंकलाब जिंदाबाद! राख का हर एक कण मेरी गर्मी से गतिमान है, मैं एक ऐसा पागल हूँ जो जेल में भी आज़ाद है।"</span>
+                    <span class="leader-name">– शहीद भगत सिंह</span>
+                </div>
